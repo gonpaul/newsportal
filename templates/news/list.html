@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+  <form class="search" method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="Поиск по заголовку">
+    <button type="submit">Искать</button>
+  </form>
+
+  {% for article in articles %}
+    <article class="card">
+      <h2><a href="{% url 'news:detail' article.pk %}">{{ article.title }}</a></h2>
+      <div class="meta">
+        Автор: {{ article.author }} · {{ article.created_at|date:"Y-m-d H:i" }}
+      </div>
+      <p>{{ article.content|truncatewords:40 }}</p>
+    </article>
+  {% empty %}
+    <p>Новостей пока нет.</p>
+  {% endfor %}
+
+  {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Назад</a>
+      {% endif %}
+      <span class="current">Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}">Вперёд</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
+

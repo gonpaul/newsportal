@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h2>{{ object.title }}</h2>
+    <div class="meta">
+      Автор: {{ object.author }} · {{ object.created_at|date:"Y-m-d H:i" }}
+      {% if object.updated_at != object.created_at %}
+        · Обновлено: {{ object.updated_at|date:"Y-m-d H:i" }}
+      {% endif %}
+      · {% if object.is_published %}Опубликовано{% else %}Черновик{% endif %}
+    </div>
+    <div>
+      {{ object.content|linebreaks }}
+    </div>
+  </article>
+  <p><a href="{% url 'news:list' %}">← К списку</a></p>
+{% endblock %}
+
